@@ -1,3 +1,4 @@
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { getWeather } from "@/lib/weather";
 import { Card } from "@/components/ui/card";
 import { useState } from "react";
@@ -46,7 +47,12 @@ function App() {
                         loading={loading}
                     />
 
-                    {error && <p className="text-red-500 mt-4">{error}</p>}
+                    {error && (
+                        <Alert variant="destructive" className="mt-4">
+                            <AlertTitle>Something went wrong</AlertTitle>
+                            <AlertDescription>{error}</AlertDescription>
+                        </Alert>
+                    )}
                 </Card>
 
                 <WeatherCard weather={weather} loading={loading} />
