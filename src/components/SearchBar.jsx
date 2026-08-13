@@ -8,14 +8,14 @@ function SearchBar({ city, setCity, onSearch, loading }) {
                 value={city}
                 placeholder="Enter a city, eg. Hyderabad"
                 onChange={(event) => setCity(event.target.value)}
-                onKeyDown={(event)=>{
-                    if(event.key == "Enter") {
+                onKeyDown={(event) => {
+                    if (event.key == "Enter") {
                         onSearch();
                     }
                 }}
             />
 
-            <Button onClick={onSearch}>
+            <Button onClick={onSearch} disabled={loading}>
                 {loading ? "Loading..." : "Search"}
             </Button>
         </div>
