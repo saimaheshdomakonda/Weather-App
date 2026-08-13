@@ -49,7 +49,7 @@ function App() {
                     {error && <p className="text-red-500 mt-4">{error}</p>}
                 </Card>
 
-                <WeatherCard weather={weather} />
+                <WeatherCard weather={weather} loading={loading} />
             </div>
         </main>
     );

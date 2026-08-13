@@ -1,6 +1,35 @@
 import { Card } from "@/components/ui/card";
+import { Card } from "@/components/ui/card";
+import { Skeleton } from "@/components/ui/skeleton";
 
-function WeatherCard({ weather }) {
+function WeatherCard({ weather, loading }) {
+    if (loading) {
+        return (
+            <Card className="mt-6 p-6 space-y-4">
+                <Skeleton className="h-7 w-40" />
+
+                <div className="flex items-center justify-between">
+                    <div className="space-y-3">
+                        <Skeleton className="h-14 w-32" />
+                        <Skeleton className="h-4 w-28" />
+                    </div>
+
+                    <Skeleton className="h-24 w-24 rounded-full" />
+                </div>
+
+                <div className="flex gap-6">
+                    <Skeleton className="h-4 w-20" />
+                    <Skeleton className="h-4 w-20" />
+                </div>
+
+                <div className="grid grid-cols-2 gap-4">
+                    <Skeleton className="h-20 w-full" />
+                    <Skeleton className="h-20 w-full" />
+                </div>
+            </Card>
+        );
+    }
+
     if (!weather) {
         return null;
     }
@@ -15,7 +44,6 @@ function WeatherCard({ weather }) {
 
     return (
         <Card className="mt-6 p-6">
-            {/* Location */}
             <div>
                 <h2 className="text-2xl font-semibold">
                     {weather.name}, {weather.sys.country}
@@ -24,7 +52,6 @@ function WeatherCard({ weather }) {
                 <p className="text-slate-500 capitalize">{description}</p>
             </div>
 
-            {/* Main weather */}
             <div className="flex items-center justify-between mt-6">
                 <div>
                     <p className="text-6xl font-bold">{temperature}°C</p>
@@ -41,7 +68,6 @@ function WeatherCard({ weather }) {
                 />
             </div>
 
-            {/* Min / Max */}
             <div className="flex gap-6 mt-6 text-sm">
                 <p>
                     Min: <span className="font-semibold">{minTemp}°C</span>
@@ -52,7 +78,6 @@ function WeatherCard({ weather }) {
                 </p>
             </div>
 
-            {/* Additional information */}
             <div className="grid grid-cols-2 gap-4 mt-6">
                 <div className="rounded-lg bg-slate-100 p-4">
                     <p className="text-sm text-slate-500">Humidity</p>
