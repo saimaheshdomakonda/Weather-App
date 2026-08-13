@@ -1,5 +1,4 @@
 import { Card } from "@/components/ui/card";
-import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 
 function WeatherCard({ weather, loading }) {
