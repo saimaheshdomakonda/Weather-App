@@ -1,5 +1,6 @@
 import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
+import { Separator } from "@base-ui/react";
 
 function WeatherCard({ weather, loading }) {
     if (loading) {
@@ -12,14 +13,17 @@ function WeatherCard({ weather, loading }) {
                         <Skeleton className="h-14 w-32" />
                         <Skeleton className="h-4 w-28" />
                     </div>
+                    <Separator className="my-6"></Separator>
 
                     <Skeleton className="h-24 w-24 rounded-full" />
                 </div>
+                <Separator className="my-6"></Separator>
 
                 <div className="flex gap-6">
                     <Skeleton className="h-4 w-20" />
                     <Skeleton className="h-4 w-20" />
                 </div>
+                <Separator className="my-6"></Separator>
 
                 <div className="grid grid-cols-2 gap-4">
                     <Skeleton className="h-20 w-full" />
