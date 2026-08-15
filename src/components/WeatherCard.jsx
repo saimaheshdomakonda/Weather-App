@@ -1,31 +1,35 @@
 import { Card } from "@/components/ui/card";
+import { Separator } from "@/components/ui/separator";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Separator } from "@base-ui/react";
+
+function formatTime(timestamp, timezone) {
+    return new Date((timestamp + timezone) * 1000).toLocaleTimeString("en-US", {
+        hour: "numeric",
+        minute: "2-digit",
+        timeZone: "UTC",
+    });
+}
 
 function WeatherCard({ weather, loading }) {
     if (loading) {
         return (
-            <Card className="mt-6 p-6 space-y-4">
-                <Skeleton className="h-7 w-40" />
+            <Card className="mt-6 p-6 space-y-6">
+                <Skeleton className="h-7 w-48" />
 
                 <div className="flex items-center justify-between">
                     <div className="space-y-3">
-                        <Skeleton className="h-14 w-32" />
-                        <Skeleton className="h-4 w-28" />
+                        <Skeleton className="h-16 w-32" />
+                        <Skeleton className="h-5 w-28" />
                     </div>
-                    <Separator className="my-6"></Separator>
 
-                    <Skeleton className="h-24 w-24 rounded-full" />
+                    <Skeleton className="h-28 w-28 rounded-full" />
                 </div>
-                <Separator className="my-6"></Separator>
 
-                <div className="flex gap-6">
-                    <Skeleton className="h-4 w-20" />
-                    <Skeleton className="h-4 w-20" />
-                </div>
-                <Separator className="my-6"></Separator>
+                <Separator />
 
                 <div className="grid grid-cols-2 gap-4">
+                    <Skeleton className="h-20 w-full" />
+                    <Skeleton className="h-20 w-full" />
                     <Skeleton className="h-20 w-full" />
                     <Skeleton className="h-20 w-full" />
                 </div>
@@ -45,8 +49,13 @@ function WeatherCard({ weather, loading }) {
     const description = weather.weather[0].description;
     const icon = weather.weather[0].icon;
 
+    const sunrise = formatTime(weather.sys.sunrise, weather.timezone);
+
+    const sunset = formatTime(weather.sys.sunset, weather.timezone);
+
     return (
         <Card className="mt-6 p-6">
+            {/* Location */}
             <div>
                 <h2 className="text-2xl font-semibold">
                     {weather.name}, {weather.sys.country}
@@ -55,11 +64,14 @@ function WeatherCard({ weather, loading }) {
                 <p className="text-slate-500 capitalize">{description}</p>
             </div>
 
-            <div className="flex items-center justify-between mt-6">
+            {/* Main weather */}
+            <div className="mt-6 flex items-center justify-between">
                 <div>
-                    <p className="text-6xl font-bold">{temperature}°C</p>
+                    <p className="text-6xl font-bold tracking-tight">
+                        {temperature}°C
+                    </p>
 
-                    <p className="text-slate-500 mt-2">
+                    <p className="mt-2 text-slate-500">
                         Feels like {feelsLike}°C
                     </p>
                 </div>
@@ -67,35 +79,55 @@ function WeatherCard({ weather, loading }) {
                 <img
                     src={`https://openweathermap.org/img/wn/${icon}@2x.png`}
                     alt={description}
-                    className="w-24 h-24"
+                    className="h-28 w-28"
                 />
             </div>
 
-            <div className="flex gap-6 mt-6 text-sm">
-                <p>
-                    Min: <span className="font-semibold">{minTemp}°C</span>
-                </p>
+            <Separator className="my-6" />
 
-                <p>
-                    Max: <span className="font-semibold">{maxTemp}°C</span>
-                </p>
+            {/* Min / Max */}
+            <div className="flex justify-center gap-8 text-sm">
+                <div>
+                    <p className="text-slate-500">Low</p>
+                    <p className="text-lg font-semibold">{minTemp}°C</p>
+                </div>
+
+                <div>
+                    <p className="text-slate-500">High</p>
+                    <p className="text-lg font-semibold">{maxTemp}°C</p>
+                </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-4 mt-6">
-                <div className="rounded-lg bg-slate-100 p-4">
+            <Separator className="my-6" />
+
+            {/* Weather details */}
+            <div className="grid grid-cols-2 gap-4">
+                <div className="rounded-xl bg-slate-100 p-4">
                     <p className="text-sm text-slate-500">Humidity</p>
 
-                    <p className="text-xl font-semibold">
+                    <p className="mt-1 text-xl font-semibold">
                         {weather.main.humidity}%
                     </p>
                 </div>
 
-                <div className="rounded-lg bg-slate-100 p-4">
+                <div className="rounded-xl bg-slate-100 p-4">
                     <p className="text-sm text-slate-500">Wind</p>
 
-                    <p className="text-xl font-semibold">
+                    <p className="mt-1 text-xl font-semibold">
                         {weather.wind.speed} m/s
                     </p>
+                </div>
+
+                <div className="rounded-xl bg-slate-100 p-4">
+                    <p className="text-sm text-slate-500">Sunrise</p>
+
+                    <p className="mt-1 text-xl font-semibold">{sunrise}</p>
+                </div>
+
+                <div className="rounded-xl bg-slate-100 p-4">
+                    <p className="text-sm text-slate-500">Sunset</p>
+
+                    <p className="mt-1 text-xl font-semibold">{sunset}</p>
                 </div>
             </div>
         </Card>
