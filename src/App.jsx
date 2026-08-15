@@ -1,5 +1,6 @@
+import Forecast from "@/components/Forecast";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { getWeather } from "@/lib/weather";
+import { getWeather, getForecast } from "@/lib/weather";
 import { Card } from "@/components/ui/card";
 import { useState } from "react";
 import SearchBar from "@/components/SearchBar";
@@ -8,6 +9,7 @@ import WeatherCard from "@/components/WeatherCard";
 function App() {
     const [city, setCity] = useState("");
     const [weather, setWeather] = useState(null);
+    const [forecast, setForecast] = useState(null);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState("");
 
@@ -21,12 +23,19 @@ function App() {
         setError("");
 
         try {
-            const data = await getWeather(city);
+            const [weatherData, forecastData] = await Promise.all([
+                getWeather(city),
+                getForecast(city),
+            ]);
 
-            setWeather(data);
+            console.log("Forecast:", forecastData);
+
+            setWeather(weatherData);
+            setForecast(forecastData);
         } catch (error) {
             setError(error.message);
             setWeather(null);
+            setForecast(null);
         } finally {
             setLoading(false);
         }
@@ -56,6 +65,7 @@ function App() {
                 </Card>
 
                 <WeatherCard weather={weather} loading={loading} />
+                <Forecast forecast={forecast} />
             </div>
         </main>
     );
