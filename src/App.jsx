@@ -6,6 +6,7 @@ import { useState } from "react";
 import SearchBar from "@/components/SearchBar";
 import WeatherCard from "@/components/WeatherCard";
 import { Button } from "@/components/ui/button";
+import EmptyState from "@/components/EmptyState";
 
 function App() {
     const [city, setCity] = useState("");
@@ -74,6 +75,7 @@ function App() {
 
                 <WeatherCard weather={weather} loading={loading} unit={unit} />
                 <Forecast forecast={forecast} unit={unit} />
+                {!weather && !loading && !error && <EmptyState />}
             </div>
         </main>
     );
