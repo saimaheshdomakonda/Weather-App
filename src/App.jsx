@@ -12,6 +12,7 @@ function App() {
     const [forecast, setForecast] = useState(null);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState("");
+    const [unit, setUnit] = useState("C");
 
     async function handleSearch() {
         if (!city.trim()) {
