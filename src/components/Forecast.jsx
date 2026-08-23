@@ -1,6 +1,6 @@
 import { Card } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
-
+import { convertTemperature } from "@/lib/weather";
 function groupForecastByDay(list) {
     const days = {};
 
@@ -39,7 +39,7 @@ function getDailyData(entries) {
     };
 }
 
-function Forecast({ forecast }) {
+function Forecast({ forecast, unit }) {
     if (!forecast) {
         return null;
     }
@@ -78,11 +78,11 @@ function Forecast({ forecast }) {
 
                         <div className="flex justify-center gap-2">
                             <span className="font-semibold">
-                                {day.maxTemp}°
+                                {convertTemperature(day.maxTemp, unit)}°{unit}
                             </span>
 
                             <span className="text-slate-500">
-                                {day.minTemp}°
+                                {convertTemperature(day.minTemp, unit)}°{unit}
                             </span>
                         </div>
                     </div>
