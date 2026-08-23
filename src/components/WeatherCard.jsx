@@ -135,6 +135,7 @@ function WeatherCard({ weather, loading, unit }) {
                     <p className="mt-1 text-xl font-semibold">{sunset}</p>
                 </div>
             </div>
+            
         </Card>
     );
 }

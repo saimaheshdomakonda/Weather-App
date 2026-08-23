@@ -5,6 +5,7 @@ import { Card } from "@/components/ui/card";
 import { useState } from "react";
 import SearchBar from "@/components/SearchBar";
 import WeatherCard from "@/components/WeatherCard";
+import { Button } from "@/components/ui/button";
 
 function App() {
     const [city, setCity] = useState("");
@@ -63,6 +64,12 @@ function App() {
                             <AlertDescription>{error}</AlertDescription>
                         </Alert>
                     )}
+                    <Button
+                        variant="outline"
+                        onClick={() => setUnit(unit === "C" ? "F" : "C")}
+                    >
+                        °{unit}
+                    </Button>
                 </Card>
 
                 <WeatherCard weather={weather} loading={loading} unit={unit} />
