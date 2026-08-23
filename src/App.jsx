@@ -65,7 +65,7 @@ function App() {
                     )}
                 </Card>
 
-                <WeatherCard weather={weather} loading={loading} />
+                <WeatherCard weather={weather} loading={loading} unit={unit} />
                 <Forecast forecast={forecast} />
             </div>
         </main>

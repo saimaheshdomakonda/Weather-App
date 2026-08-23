@@ -1,6 +1,7 @@
 import { Card } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { Skeleton } from "@/components/ui/skeleton";
+import { convertTemperature } from "@/lib/weather";
 
 function formatTime(timestamp, timezone) {
     return new Date((timestamp + timezone) * 1000).toLocaleTimeString("en-US", {
@@ -10,7 +11,7 @@ function formatTime(timestamp, timezone) {
     });
 }
 
-function WeatherCard({ weather, loading }) {
+function WeatherCard({ weather, loading, unit }) {
     if (loading) {
         return (
             <Card className="mt-6 p-6 space-y-6">
@@ -41,10 +42,10 @@ function WeatherCard({ weather, loading }) {
         return null;
     }
 
-    const temperature = Math.round(weather.main.temp);
-    const feelsLike = Math.round(weather.main.feels_like);
-    const minTemp = Math.round(weather.main.temp_min);
-    const maxTemp = Math.round(weather.main.temp_max);
+    const temperature = convertTemperature(weather.main.temp, unit);
+    const feelsLike = convertTemperature(weather.main.feels_like, unit);
+    const minTemp = convertTemperature(weather.main.temp_min, unit);
+    const maxTemp = convertTemperature(weather.main.temp_max, unit);
 
     const description = weather.weather[0].description;
     const icon = weather.weather[0].icon;
@@ -68,11 +69,11 @@ function WeatherCard({ weather, loading }) {
             <div className="mt-6 flex items-center justify-between">
                 <div>
                     <p className="text-6xl font-bold tracking-tight">
-                        {temperature}°C
+                        {temperature}°{unit}
                     </p>
 
                     <p className="mt-2 text-slate-500">
-                        Feels like {feelsLike}°C
+                        Feels like {feelsLike}°{unit}
                     </p>
                 </div>
 
@@ -89,12 +90,16 @@ function WeatherCard({ weather, loading }) {
             <div className="flex justify-center gap-8 text-sm">
                 <div>
                     <p className="text-slate-500">Low</p>
-                    <p className="text-lg font-semibold">{minTemp}°C</p>
+                    <p className="text-lg font-semibold">
+                        {minTemp}°{unit}
+                    </p>
                 </div>
 
                 <div>
                     <p className="text-slate-500">High</p>
-                    <p className="text-lg font-semibold">{maxTemp}°C</p>
+                    <p className="text-lg font-semibold">
+                        {maxTemp}°{unit}
+                    </p>
                 </div>
             </div>
 
